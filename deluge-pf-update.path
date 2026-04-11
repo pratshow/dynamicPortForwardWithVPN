@@ -1,0 +1,10 @@
+
+[Unit]
+Description=Watch Proton PF file and trigger apply
+
+[Path]
+PathChanged=/run/user/1000/Proton/VPN/forwarded_port
+Unit=deluge-pf-update.service
+
+[Install]
+WantedBy=multi-user.target
