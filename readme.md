@@ -2,6 +2,7 @@
 This is a script and systemctl rule to dynamically update Deluge's (a bit torrent client) Incoming Port from the one provided from ProtonVPN on Linux. This guide also uses a separate user `deluge` to manage the Deluge instance.
 This is to solve an issue where every time you reconnect to ProtonVPN the assigned forwarded port is changed, making it inconvenient for long term hosting of a bittorrent client.
 This guide assumes you are using ProtonVPN but this could be adapted to any other VPN provider that has port forwarding capabilites. You would need to update the VPN_IF in the `addFireWallPortForward.sh` script to match your network interface name. You'd also need to find where your forwarded port is and grab that, updating it in the same `addFireWallPortForward.sh` file. ProtonVPN stores this port number in the file `/run/user/1000/Proton/VPN/forwarded_port`. Also update the `PathChanged` in the service file `deluge-pf-update.path` to watch a different file for your port. Finally also update `Environment=VPN_INTERFACE` in the `deluge-pf-update.service` to match your interface.
+Finally, you'll need to configure how to write to your bittorrent client to write to the port the client listens on this script uses deluge-cli to do that so you'll need to adapt as needed. 
 
 **Once set up**, forwarded ports are updated dynamically whenever ProtonVPN refreshes them, Deluge switches ports automatically, and firewall rules adjust themselves.  
 This entire setup survives reboots and avoids running Deluge under your personal user.
