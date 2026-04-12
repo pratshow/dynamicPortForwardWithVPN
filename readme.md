@@ -19,13 +19,17 @@ This guide assumes you are using ProtonVPN but this could be adapted to any othe
 3. Place `addFireWallPortForward.sh` in `/usr/local/sbin/` and make it executable `chmod +x addFireWallPortForward.sh`. Alternatively store this where ever you'd like and update the `ExecStart` in the service file `deluge-pf-update.service`.
 4. Place the `override.conf` file in `/etc/systemd/system/deluged.service.d` (Create the path if it's not made.)
 5. Replace 1000 with your UID — run: `id -u yourusername` in the following places:
-  `Environment=PF_FILE=/run/user/1000/Proton/VPN/forwarded_port` 
-   Same for `PathChanged=` in the `.path` file.
-  If your ID returns 1000 (default) then you don't need to update this
+ - `Environment=PF_FILE=/run/user/1000/Proton/VPN/forwarded_port` 
+ - Same for `PathChanged=` in the `.path` file.
+ - If your ID returns 1000 (default) then you don't need to update this
 6. [Create a `deluge` user, update `lib/systemd/system/deluged.service` and start the service.](#2-deluge-system-user-and-daemon)
 7. Update Deluge GUI settings.
-  1. Disable “Random Port”
-  2. Set the Incoming/Outgoing Interface to `proton0`
+  - Disable “Random Port”
+  - Set the Incoming/Outgoing Interface to `proton0`
+8. Start the service
+ - `sudo systemctl daemon-reload`
+ - `sudo systemctl enable deluged`
+ - `sudo systemctl start deluged`
 
 
 ## 1. Systemd Unit Files
