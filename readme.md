@@ -4,13 +4,14 @@ I needed Deluge (a bit torrent client) to automatically pick up protonVPN's new 
 This is a script and systemctl rule to dynamically update Deluge's new forwarded Port from the one provided from ProtonVPN automatically.
 This guide also uses a separate user `deluge` to manage the Deluge instance.
 
-This guide assumes you are using ProtonVPN but this could be adapted to any other VPN provider that has port forwarding capabilites. You would need to update the `VPN_IF` in the `addFireWallPortForward.sh` script to match your network interface name. You'd also need to find where your forwarded port is and grab that, updating it in the same `addFireWallPortForward.sh` file. ProtonVPN stores this port number in the file `/run/user/1000/Proton/VPN/forwarded_port`. Also update the `PathChanged` in the service file `deluge-pf-update.path` to watch a different file for your port. Finally also update `Environment=VPN_INTERFACE` in the `deluge-pf-update.service` to match your interface.
-
 **Once set up**, forwarded ports are updated dynamically whenever ProtonVPN refreshes them, Deluge switches ports automatically, and firewall rules adjust themselves.  
 This entire setup survives reboots and avoids running Deluge under your personal user.
 
 ## Note
 Throughout this guide when I mention `1000` in system paths for the UID please replace this with your UID if it differs by running `id -u yourusername`
+
+This guide assumes you are using ProtonVPN but this could be adapted to any other VPN provider that has port forwarding capabilites. You would need to update the `VPN_IF` in the `addFireWallPortForward.sh` script to match your network interface name. You'd also need to find where your forwarded port is and grab that, updating it in the same `addFireWallPortForward.sh` file. ProtonVPN stores this port number in the file `/run/user/1000/Proton/VPN/forwarded_port`. Also update the `PathChanged` in the service file `deluge-pf-update.path` to watch a different file for your port. Finally also update `Environment=VPN_INTERFACE` in the `deluge-pf-update.service` to match your interface.
+
 
 ## Quickstart
 1. Clone this repo or download the files manually.
