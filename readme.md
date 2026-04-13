@@ -93,6 +93,7 @@ Check firewall rules:
 ```bash
 sudo iptables -S INPUT
 ```
+If the port is allowed you should see the forwarded port in your ip table.
 
 Check Deluge port as `deluge`:
 ```bash
@@ -102,6 +103,7 @@ sudo -u deluge -H bash -lc '
       deluge-console -c /var/lib/deluged/config -s 127.0.0.1 -p "$PORT" -U localclient -P "$PASS" "config listen_ports"
     '
 ```
+Same idea here, if the retunred listen_ports is the forwarded port it's working.
 
 In the Deluge GUI:
 - Disable “Random Port”
