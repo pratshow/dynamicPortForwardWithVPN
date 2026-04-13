@@ -82,7 +82,7 @@ Always use the systemd daemon via `sudo systemctl start deluged` otherwise the d
 
 ## 3. Script: Dynamic Firewall + Deluge Port Update
 `addFireWallPortForward.sh` is the script that manages the firewall updates.
-To check the firewall tables. Ensure the forwarded port is in there.
+Place `addFireWallPortForward.sh` in `/usr/local/sbin/` and make it executable `chmod +x addFireWallPortForward.sh`.
 This script:
 - Reads the Proton forwarded port from `/run/user/1000/Proton/VPN/forwarded_port`
 - Updates Deluge’s listening port via `deluge-console` as the `deluge` user    
