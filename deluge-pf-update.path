@@ -1,9 +1,9 @@
-
 [Unit]
-Description=Watch Proton PF file and trigger apply
+Description=Watch Proton forwarded port file
 
 [Path]
-PathChanged=/run/user/1000/Proton/VPN/forwarded_port
+# @TOKENS@ are filled in by install.sh
+PathChanged=@PF_FILE@
 Unit=deluge-pf-update.service
 
 [Install]

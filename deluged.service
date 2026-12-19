@@ -1,0 +1,16 @@
+[Unit]
+Description=Deluge BitTorrent Daemon (runs as your user)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# @TOKENS@ are filled in by install.sh
+User=@USER@
+Group=@GROUP@
+UMask=022
+ExecStart=@DELUGED@ -d -c @CFG_DIR@ -l @CFG_DIR@/deluged.log -L info
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

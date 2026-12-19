@@ -1,22 +1,17 @@
 [Unit]
-Description=Apply Proton PF to Deluge + iptables
+Description=Apply Proton forwarded port to Deluge + iptables
 Wants=network-online.target deluged.service
 After=network-online.target deluged.service
 
 [Service]
 Type=oneshot
 User=root
-Environment=PF_FILE=/run/user/1000/Proton/VPN/forwarded_port
-Environment=VPN_INTERFACE=proton0
-Environment=DELUGE_USER=deluge
-Environment=DELUGE_CFG_DIR=/var/lib/deluged/config
-Environment=DELUGE_HOST=127.0.0.1
-# Optional: DEBUG=1 to trace
-# Environment=DEBUG=1
-ExecStart=/usr/bin/env bash /usr/local/sbin/addFireWallPortForward.sh
-# Log everything to journal so you can see failures
+# @TOKENS@ are filled in by install.sh
+Environment=PF_FILE=@PF_FILE@
+Environment=VPN_INTERFACE=@VPN_IF@
+Environment=DELUGE_USER=@USER@
+Environment=DELUGE_CFG_DIR=@CFG_DIR@
+ExecStart=/usr/local/bin/deluge-pf-update
 StandardOutput=journal
 StandardError=journal
-
-# Give RPC a little time in case deluged just restarted
-TimeoutStartSec=45
+TimeoutStartSec=60
