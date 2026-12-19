@@ -66,13 +66,19 @@ sudo firewall-cmd --list-ports                     # firewalld ports (if used)
 
 ## Optional: make Deluge VPN-only
 
-Bind Deluge to the VPN interface so it can't send traffic if the VPN drops. Do this **before** the first start with your torrents loaded (stop `deluged` first), or use the GUI under Preferences → Network → Interface:
+Bind Deluge to the VPN interface so it can't send traffic if the VPN drops. Do this **before** the first start with your torrents loaded (stop `deluged` first):
 
 ```bash
 sed -i 's/"listen_interface": "[^"]*"/"listen_interface": "proton0"/; s/"outgoing_interface": "[^"]*"/"outgoing_interface": "proton0"/' ~/.config/deluge/core.conf
 ```
 
+Or use the GUI under Preferences → Network → Interface
+![Deluge GUI settings for VPN only](https://github.com/pratshow/dynamicPortForwardWithVPN/blob/master/readmeImages/Deluge-GUI-Settings.png?raw=true)
+Ensure that "Incoming Interface" and "Outgoing Interface" match your vpn interface. The "Incoming port" should be your forwarded port. Ensure "Random" is not selected.
+
 Use your interface name from `ip link` if it isn't `proton0`. DNS lookups for trackers aren't covered by this.
+
+
 
 ## Troubleshooting
 
