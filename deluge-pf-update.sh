@@ -16,8 +16,19 @@ log() { printf '[%(%F %T)T] %s\n' -1 "$*"; }
 die() { log "ERR: $*"; exit 1; }
 dc()  { runuser -u "$DELUGE_USER" -- env HOME="$DELUGE_HOME" deluge-console -c "$DELUGE_CFG_DIR" "$@"; }
 
-[[ -r "$PF_FILE" ]] || die "cannot read $PF_FILE"
-PF_PORT="$(tr -d '[:space:]' < "$PF_FILE")"
+# Proton rewrites the port file by emptying it and then writing the new number, so the
+# first trigger can see it empty. Wait briefly for a port to appear instead of failing.
+PF_PORT=""
+for _ in {1..20}; do
+  [[ -r "$PF_FILE" ]] || die "cannot read $PF_FILE"
+  PF_PORT="$(tr -d '[:space:]' < "$PF_FILE")"
+  [[ -n "$PF_PORT" ]] && break
+  sleep 0.5
+done
+if [[ -z "$PF_PORT" ]]; then
+  log "Port file is empty (no forwarded port yet); nothing to do"
+  exit 0
+fi
 [[ "$PF_PORT" =~ ^[0-9]+$ ]] && (( PF_PORT >= 1 && PF_PORT <= 65535 )) \
   || die "invalid port: '$PF_PORT'"
 log "Forwarded port ${PF_PORT} via ${VPN_IF}"
