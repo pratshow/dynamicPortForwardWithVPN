@@ -73,7 +73,9 @@ sed -i 's/"listen_interface": "[^"]*"/"listen_interface": "proton0"/; s/"outgoin
 ```
 
 Or use the GUI under Preferences → Network → Interface
+
 ![Deluge GUI settings for VPN only](https://github.com/pratshow/dynamicPortForwardWithVPN/blob/master/readmeImages/Deluge-GUI-Settings.png?raw=true)
+
 Ensure that "Incoming Interface" and "Outgoing Interface" match your vpn interface. The "Incoming port" should be your forwarded port. Ensure "Random" is not selected.
 
 Use your interface name from `ip link` if it isn't `proton0`. DNS lookups for trackers aren't covered by this.
